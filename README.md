@@ -3,8 +3,8 @@
 A statistical test of one of the most widely-used retail trading strategies, and a
 bootstrap Monte Carlo engine for quantifying position-sizing risk.
 
-**Result: the strategy was rejected.** Across 237 trades on 10 large-cap US equities
-over 12 years, expectancy was **−0.256R per trade** (p = 0.0002, 95% CI entirely below
+**Result: the strategy was rejected.** Across 238 trades on 10 large-cap US equities
+over 12 years, expectancy was **−0.259R per trade** (p = 0.00016, 95% CI entirely below
 zero). The failure is explainable from the strategy's own geometry, not just from the
 data — see [Why it failed](#why-it-failed).
 
@@ -65,17 +65,30 @@ This normalises across tickers and separates strategy quality from position sizi
 
 | Metric | Value |
 |---|---|
-| Total trades | 237 |
-| Win rate | 35.4% |
+| Total trades | 238 |
+| Win rate | 35.3% |
 | Average win | +1.11R |
 | Average loss | −1.01R |
-| **Expectancy** | **−0.256R** |
-| t-statistic | −3.78 |
-| **p-value** | **0.0002** |
-| 95% CI on expectancy | [−0.389R, −0.123R] |
+| **Expectancy** | **−0.259R** |
+| t-statistic | −3.84 |
+| **p-value** | **0.00016** |
+| 95% CI on expectancy | [−0.391R, −0.127R] |
 
 Eight of ten tickers were negative. The two positives (AMZN +0.136R, META +0.012R) are
 consistent with dispersion across ten tests rather than a persistent edge.
+
+| Ticker | Trades | Win rate | Expectancy |
+|---|---|---|---|
+| AAPL | 20 | 25.0% | −0.389R |
+| MSFT | 28 | 35.7% | −0.320R |
+| NVDA | 27 | 33.3% | −0.297R |
+| GOOGL | 24 | 33.3% | −0.271R |
+| AMZN | 22 | 50.0% | +0.136R |
+| META | 22 | 50.0% | +0.012R |
+| AVGO | 24 | 33.3% | −0.347R |
+| COST | 23 | 43.5% | −0.073R |
+| PEP | 23 | 21.7% | −0.554R |
+| ADBE | 25 | 28.0% | −0.438R |
 
 ### Monte Carlo risk analysis
 
@@ -84,12 +97,12 @@ distribution:
 
 | Metric | Value |
 |---|---|
-| Kelly-optimal fraction | −22.97% (negative ⇒ do not trade) |
-| P(50% drawdown) at 1% risk/trade | 14.5% |
-| P(50% drawdown) at 2% risk/trade | 92.6% |
-| Median max drawdown at 1% | 42.7% |
+| Kelly-optimal fraction | −23.26% (negative ⇒ do not trade) |
+| P(50% drawdown) at 1% risk/trade | 15.2% |
+| P(50% drawdown) at 2% risk/trade | 93.1% |
+| Median max drawdown at 1% | 43.2% |
 
-The jump from 14.5% to 92.6% between 1% and 2% risk is the core lesson:
+The jump from 15.2% to 93.1% between 1% and 2% risk is the core lesson:
 **position sizing cannot rescue a negative edge — it only controls how fast you lose.**
 
 ![Summary dashboard](output/summary_dashboard.png)
@@ -121,9 +134,9 @@ p = 1 / 2.618 = 0.382 = 38.2%
 **The break-even win rate for a 61.8% entry is 38.2% — itself a Fibonacci level.**
 That is not coincidence: 1/(1+φ) = 1/φ² = 0.382.
 
-The strategy realised **35.4%**, below that threshold. And because the 60-day time exit
+The strategy realised **35.3%**, below that threshold. And because the 60-day time exit
 truncated winners (realised average win 1.11R, not the theoretical 1.618R), the
-*effective* break-even rose to **47.5%** — a 12.1 percentage-point shortfall.
+*effective* break-even rose to **47.5%** — a 12.2 percentage-point shortfall.
 
 The empirical failure and the theoretical prediction agree, which is stronger evidence
 than either alone.
@@ -156,8 +169,8 @@ standard distribution fits, so the Monte Carlo resamples the observed outcomes d
    produce a worse result.
 2. **Single parameter set.** One retracement level, one swing window, one hold limit.
    No sensitivity sweep.
-3. **Correlated observations.** Large-cap US equities move together, so 237 trades are
-   not 237 independent samples. The true confidence interval is wider than reported.
+3. **Correlated observations.** Large-cap US equities move together, so 238 trades are
+   not 238 independent samples. The true confidence interval is wider than reported.
 4. **Flat transaction cost.** 0.02R applied uniformly rather than modelled from spreads.
 5. **Optimistic stop fills.** Gaps and slippage are not modelled.
 6. **No benchmark.** The strategy was tested against zero, not against buy-and-hold —
